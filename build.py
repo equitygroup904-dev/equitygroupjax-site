@@ -3,7 +3,8 @@
 
 Run:  python3 build.py
 Deals live in content/deals.json. Add or edit a deal there and rebuild;
-the Buyer Blasts automation can do the same thing on "send".
+the "Deals → Website" scheduled task adds signed deals here automatically
+(houses once Slack photos land in Drive, land as soon as it's signed).
 """
 import html, json, os, shutil, datetime
 
@@ -67,7 +68,7 @@ section{padding:56px 0}section.alt{background:var(--bg)}h2{font-size:30px;line-h
 .deal{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:0 4px 16px rgba(15,42,71,.06);transition:transform .15s,box-shadow .15s}
 .deal:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(15,42,71,.12)}
 .deal .ph{position:relative;aspect-ratio:3/2;background:linear-gradient(135deg,#e8eef4,#d5e0eb);display:flex;align-items:center;justify-content:center;color:var(--navy-2)}
-.deal .ph img{width:100%;height:100%;object-fit:cover}.deal .ph svg{opacity:.55}
+.deal .ph{overflow:hidden}.deal .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.deal .ph svg{opacity:.55}
 .badge{position:absolute;top:12px;left:12px;font-size:12px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--green);color:#fff}
 .badge.under-offer{background:var(--gold)}.badge.sold{background:#8a94a1}
 .deal .bd{padding:16px 18px 18px;display:flex;flex-direction:column;gap:4px;flex:1}
@@ -137,6 +138,11 @@ def money(n):
     return f"${n:,.0f}" if n is not None else ""
 
 
+def price_label(d):
+    """Buyer price, or "Call for price" while James hasn't set one yet (never the contract price)."""
+    return money(d["price"]) if d.get("price") else "Call for price"
+
+
 VERIFY = ("Buyer to verify all information before closing, including price, size, zoning, buildability, utilities, "
           "repairs, rents and title. All numbers are estimates. American Equity Group LLC is a real estate investment "
           "company, not a real estate brokerage, and holds equitable interest in the properties it markets.")
@@ -193,6 +199,9 @@ for d in DEALS:
     assert not bad, f"deal {d['slug']} carries private fields {bad}; never publish them"
     assert "emd" not in d.get("terms", "").lower(), f"deal {d['slug']}: no EMD in terms"
     assert d["status"] in ("Available", "Under Offer", "Sold"), d["status"]
+    assert d.get("price") is None or (isinstance(d["price"], (int, float)) and d["price"] > 0), f"deal {d['slug']}: bad price"
+    for ph in d.get("photos", []):
+        assert os.path.exists(os.path.join(ROOT, ph["src"].lstrip("/"))), f"deal {d['slug']}: missing photo {ph['src']}"
 
 
 def deal_url(d):
@@ -216,7 +225,7 @@ def deal_card(d):
     if d.get("est_rent"):
         nums = f'<span class="meta">Est. rent {money(d["est_rent"])}/mo · Est. ARV {money(d.get("est_arv"))}</span>'
     return f"""<a class="deal" href="{B(deal_url(d))}"><div class="ph">{ph}<span class="badge {cls}">{esc(d['status'])}</span></div>
-<div class="bd"><span class="price">{money(d['price'])}</span><span class="ln">{esc(d['type'])} · {esc(d['address'])}</span>
+<div class="bd"><span class="price">{price_label(d)}</span><span class="ln">{esc(d['type'])} · {esc(d['address'])}</span>
 <span class="meta">{esc(area(d))} · {esc(d['county'])} County</span><span class="meta">{esc(sub)}</span>{nums}<span class="go">View deal →</span></div></a>"""
 
 
@@ -384,7 +393,7 @@ page("/privacy-policy/", "Privacy Policy | American Equity Group",
          ("Your Choices", "You may opt out of texts by replying STOP and out of emails by using the unsubscribe link. You may request that we update or delete your information by contacting us."),
          ("Children's Privacy", "Our website is not intended for anyone under 18, and we do not knowingly collect information from children."),
          ("Changes to This Policy", "We may update this policy from time to time. Changes will be posted on this page with a new effective date."),
-         ("Contact Us", f"American Equity Group<br>4600 Touchton Road East, Suite 1150, Jacksonville, FL 32246<br>Call or text <a href=\"tel:{TEL}\">{PHONE}</a><br><a href=\"mailto:equitygroup904@gmail.com\">equitygroup904@gmail.com</a>"),
+         ("Contact Us", f"American Equity Group<br>4600 Touchton Road East, Suite 1150, Jacksonville, FL 32246<br>Call or text <a href=\"tel:{TEL}\">{PHONE}</a>"),
      ], intro="American Equity Group (\"we,\" \"us,\" \"our\") operates equitygroupjax.com. This policy explains how we collect, use, and protect your information.", label="Effective date"))
 
 page("/terms/", "Terms of Use | American Equity Group",
@@ -397,7 +406,7 @@ page("/terms/", "Terms of Use | American Equity Group",
          ("Communications", "By joining our buyers list you agree that we may contact you by phone, text and email about properties."),
          ("Text messaging terms", f"If you check the SMS consent box on our forms, American Equity Group may text you at the number you provide about your buyer account, properties you ask about and, if you opt in to marketing texts, off-market deal alerts. Messages come from {SMS_PHONE}. Message frequency varies. Message and data rates may apply. Reply STOP to opt out at any time; you will get one message confirming you are unsubscribed. Reply HELP for help, or call {PHONE}. Carriers are not liable for delayed or undelivered messages. Consent to receive texts is not a condition of any purchase. See our <a href=\"/privacy-policy/\">Privacy Policy</a> for how we handle your information; mobile numbers and SMS consent are never shared with third parties or affiliates for marketing purposes."),
          ("Limitation of liability", "This site is provided \"as is.\" We are not liable for damages arising from its use."),
-         ("Contact", f"American Equity Group LLC<br>4600 Touchton Road, Jacksonville, FL 32246<br>Call or text {PHONE}<br><a href=\"mailto:equitygroup904@gmail.com\">equitygroup904@gmail.com</a>"),
+         ("Contact", f"American Equity Group LLC<br>4600 Touchton Road, Jacksonville, FL 32246<br>Call or text {PHONE}"),
      ]))
 
 # ---------- DEAL PAGES ----------
@@ -427,9 +436,9 @@ for d in DEALS:
         county_link += f'<p style="margin-top:6px"><a href="{esc(extra["url"])}" target="_blank" rel="noopener">{esc(extra["label"])} →</a></p>'
     land_note = (" On land, buyer verifies zoning, buildability, utilities, size and title. We make no promises on any of them."
                  if d["type"] == "Land" else "")
-    desc = f"{d['headline']} in {area(d)}, {d['county']} County. {money(d['price'])}, off-market, assignment. Call or text {PHONE}."
+    desc = f"{d['headline']} in {area(d)}, {d['county']} County. {price_label(d)}, off-market, assignment. Call or text {PHONE}."
     if len(desc) > 160:
-        desc = f"{d['type']} in {area(d)}. {money(d['price'])}, off-market. Call or text {PHONE}."
+        desc = f"{d['type']} in {area(d)}. {price_label(d)}, off-market. Call or text {PHONE}."
     offer_cta = (f'<a class="btn" href="sms:{TEL}">Text to make an offer</a><a class="btn ghost" href="tel:{TEL}">Call {PHONE}</a>'
                  if d["status"] != "Sold" else f'<a class="btn" href="{B("/join-buyers-list/")}">Get the next one first</a>')
     page(deal_url(d), d["title"], desc,
@@ -440,10 +449,10 @@ for d in DEALS:
 <h2 style="margin-top:28px">Property details</h2><ul class="checks">{bullets}</ul>
 <table class="facts">{facts}</table>
 {county_link}<p class="note" style="margin-top:20px"><b>Buyer to verify.</b> All information and numbers are estimates.{land_note}</p></div>
-<aside class="pricebox"><div class="price">{money(d['price'])}</div><p>{esc(d['type'])} · {esc(area(d))}<br>Off-market · Assignment · First come, first served</p>
+<aside class="pricebox"><div class="price">{price_label(d)}</div><p>{esc(d['type'])} · {esc(area(d))}<br>Off-market · Assignment · First come, first served</p>
 {offer_cta}</aside></div></section>
 {cta("Want deals like this before they post?")}""",
-         schema=[{"@context": "https://schema.org", "@type": "Offer", "name": d["title"], "price": d["price"], "priceCurrency": "USD",
+         schema=[{"@context": "https://schema.org", "@type": "Offer", "name": d["title"], **({"price": d["price"], "priceCurrency": "USD"} if d.get("price") else {}),
                   "availability": "https://schema.org/" + ("InStock" if d["status"] == "Available" else "SoldOut" if d["status"] == "Sold" else "LimitedAvailability"),
                   "url": SITE + deal_url(d),
                   "itemOffered": {"@type": "Place", "name": f"{d['address']}, {area(d)}",

@@ -1,5 +1,60 @@
 [
   {
+    "slug": "house-jacksonville-32209-1922-college-cir-s",
+    "status": "Available",
+    "type": "House",
+    "title": "3/1 House + Back Apartment, Jacksonville 32209, $34,900",
+    "address": "1922 College Cir S",
+    "city": "Jacksonville",
+    "zip": "32209",
+    "county": "Duval",
+    "price": 34900,
+    "headline": "Vacant block house plus a back apartment, full rehab",
+    "beds_baths": "3 / 1",
+    "sqft": "921",
+    "card_sub": "3 bd / 1 ba + back apt · 921 sq ft",
+    "parcel_id": "051293-0000",
+    "county_record": "https://paopropertysearch.coj.net/Basic/Detail.aspx?RE=0512930000",
+    "est_arv": null,
+    "est_repairs": null,
+    "est_rent": null,
+    "details": [
+      "Vacant concrete-block house, 3 bed / 1 bath (as stated)",
+      "Approx. 921 heated sq ft, built 1947 (per public record)",
+      "Back building with a garage and an apartment (as stated; buyer to verify permits)",
+      "Full rehab: boarded up, roof and interior need work. Photos are exterior only",
+      "City notices are posted on the front door. Buyer to verify any code case or condemnation status with the City"
+    ],
+    "terms": "Cash or hard money. Close in 14 to 21 days. Assignment. First come, first served.",
+    "photos": [
+      {
+        "src": "/img/deals/1922-college-cir-s-jacksonville-32209-1.webp",
+        "alt": "Front of the boarded-up house at 1922 College Cir S, Jacksonville FL 32209"
+      },
+      {
+        "src": "/img/deals/1922-college-cir-s-jacksonville-32209-2.webp",
+        "alt": "Front corner of the house and driveway at 1922 College Cir S, Jacksonville FL 32209"
+      },
+      {
+        "src": "/img/deals/1922-college-cir-s-jacksonville-32209-3.webp",
+        "alt": "Side of the concrete-block house at 1922 College Cir S, Jacksonville FL 32209"
+      },
+      {
+        "src": "/img/deals/1922-college-cir-s-jacksonville-32209-4.webp",
+        "alt": "Rear wall of the house at 1922 College Cir S, Jacksonville FL 32209"
+      },
+      {
+        "src": "/img/deals/1922-college-cir-s-jacksonville-32209-5.webp",
+        "alt": "Back building with garage and apartment at 1922 College Cir S, Jacksonville FL 32209"
+      },
+      {
+        "src": "/img/deals/1922-college-cir-s-jacksonville-32209-6.webp",
+        "alt": "Back porch room and yard at 1922 College Cir S, Jacksonville FL 32209"
+      }
+    ],
+    "listed": "2026-12-06"
+  },
+  {
     "slug": "lot-jacksonville-32210-8056-vining-st",
     "status": "Available",
     "type": "Land",
@@ -40,12 +95,12 @@
     "slug": "two-houses-jacksonville-32207-2624-spring-park-rd",
     "status": "Available",
     "type": "2 Houses on 1 Lot",
-    "title": "2 Houses on 1 Lot, Spring Park 32207, $235,700 Off-Market",
+    "title": "2 Houses on 1 Lot, Spring Park 32207, Price Drop $187,700",
     "address": "2624 Spring Park Rd",
     "city": "Jacksonville",
     "zip": "32207",
     "county": "Duval",
-    "price": 235700,
+    "price": 187700,
     "headline": "2 separate houses on one parcel, sold together",
     "beds_baths": "2/2 + 1/1",
     "card_sub": "Front 2/2 + back 1/1 · 1 parcel",
@@ -55,6 +110,7 @@
     "est_repairs": null,
     "est_rent": null,
     "details": [
+      "Price reduced to $187,700",
       "2 separate houses on 1 parcel, sold together",
       "Front house: 2-story, 2 bed / 2 bath, vacant",
       "Back house: 1 bed / 1 bath, tenant paying $600/mo",
