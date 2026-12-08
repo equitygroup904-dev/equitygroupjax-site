@@ -135,6 +135,8 @@ def esc(s):
 
 
 def money(n):
+    if isinstance(n, str):
+        return n
     return f"${n:,.0f}" if n is not None else ""
 
 
@@ -222,8 +224,13 @@ def deal_card(d):
         bb = d.get("beds_baths", "").replace(" ", "").split("/")
         sub = d.get("card_sub") or " · ".join(x for x in [f"{bb[0]} bd / {bb[1]} ba" if len(bb) == 2 else "", f"{d['sqft']} sq ft" if d.get("sqft") else ""] if x)
     nums = ""
+    bits = []
     if d.get("est_rent"):
-        nums = f'<span class="meta">Est. rent {money(d["est_rent"])}/mo · Est. ARV {money(d.get("est_arv"))}</span>'
+        bits.append(f'Est. rent {money(d["est_rent"])}/mo')
+    if d.get("est_arv"):
+        bits.append(f'Est. ARV {money(d["est_arv"])}')
+    if bits:
+        nums = f'<span class="meta">{esc(" · ".join(bits))}</span>'
     return f"""<a class="deal" href="{B(deal_url(d))}"><div class="ph">{ph}<span class="badge {cls}">{esc(d['status'])}</span></div>
 <div class="bd"><span class="price">{price_label(d)}</span><span class="ln">{esc(d['type'])} · {esc(d['address'])}</span>
 <span class="meta">{esc(area(d))} · {esc(d['county'])} County</span><span class="meta">{esc(sub)}</span>{nums}<span class="go">View deal →</span></div></a>"""

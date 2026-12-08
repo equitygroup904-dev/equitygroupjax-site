@@ -70,7 +70,7 @@
     "zoning": "RLD-60",
     "parcel_id": "013215-0016",
     "county_record": "https://paopropertysearch.coj.net/Basic/Detail.aspx?RE=0132150016",
-    "est_arv": null,
+    "est_arv": "$240,000 – $250,000 (new build on this lot)",
     "est_repairs": null,
     "est_rent": null,
     "details": [
@@ -106,7 +106,7 @@
     "card_sub": "Front 2/2 + back 1/1 · 1 parcel",
     "parcel_id": "125379-0000",
     "county_record": "https://paopropertysearch.coj.net/Basic/Detail.aspx?RE=1253790000",
-    "est_arv": null,
+    "est_arv": "$260,000 – $290,000",
     "est_repairs": null,
     "est_rent": null,
     "details": [
@@ -152,7 +152,7 @@
         "url": "https://paopropertysearch.coj.net/Basic/Detail.aspx?RE=0516650010"
       }
     ],
-    "est_arv": null,
+    "est_arv": "$165,000 – $180,000",
     "est_repairs": null,
     "est_rent": null,
     "details": [
@@ -190,7 +190,7 @@
     "sqft": "1,193",
     "parcel_id": "013861-0364",
     "county_record": "https://paopropertysearch.coj.net/Basic/Detail.aspx?RE=0138610364",
-    "est_arv": null,
+    "est_arv": "$140,000 – $160,000",
     "est_repairs": null,
     "est_rent": null,
     "details": [
@@ -226,7 +226,7 @@
     "utilities": "Public utilities accessible (as stated)",
     "zoning": "",
     "parcel_id": "",
-    "est_arv": null,
+    "est_arv": "$8,000 – $15,000 (land value)",
     "est_repairs": null,
     "est_rent": null,
     "details": [
