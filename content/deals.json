@@ -9,20 +9,23 @@
     "zip": "32209",
     "county": "Duval",
     "price": 34900,
-    "headline": "Vacant block house plus a back apartment, full rehab",
+    "headline": "Vacant house plus a back apartment and garage, full rehab",
     "beds_baths": "3 / 1",
     "sqft": "921",
     "card_sub": "3 bd / 1 ba + back apt · 921 sq ft",
     "parcel_id": "051293-0000",
     "county_record": "https://paopropertysearch.coj.net/Basic/Detail.aspx?RE=0512930000",
-    "est_arv": null,
-    "est_repairs": null,
-    "est_rent": null,
+    "est_arv": "~$153,000 (full renovation)",
+    "est_repairs": "~$70,000 (house ~$55,000 + back apt ~$15,000, from exterior photos)",
+    "est_rent": "~$2,050",
     "details": [
       "Vacant concrete-block house, 3 bed / 1 bath (as stated)",
       "Approx. 921 heated sq ft, built 1947 (per public record)",
-      "Back building with a garage and an apartment (as stated; buyer to verify permits)",
+      "Back building with a garage and an apartment (as stated; buyer to verify permits and legal rental use)",
       "Full rehab: boarded up, roof and interior need work. Photos are exterior only",
+      "Flip: fixed up, est. value ~$153K. All-in about $93,900 (price, closing, ~$55K rehab, holding) leaves about $47K profit after selling costs (estimate)",
+      "Rent: house ~$1,250/mo + back apartment ~$800/mo = ~$2,050/mo. With a 75% refinance, about $680/mo cash flow and all your cash back (estimate)",
+      "Fixed-up homes sold nearby: 2033 W 13th St $190,000 (Sep 2026), 1319 Woods St $185,017 (Aug 2026), 2034 College Cir S $191,000 (Feb 2026, same street)",
       "City notices are posted on the front door. Buyer to verify any code case or condemnation status with the City"
     ],
     "terms": "Cash or hard money. Close in 14 to 21 days. Assignment. First come, first served.",
@@ -52,7 +55,13 @@
         "alt": "Back porch room and yard at 1922 College Cir S, Jacksonville FL 32209"
       }
     ],
-    "listed": "2026-12-06"
+    "listed": "2026-12-06",
+    "county_records_extra": [
+      {
+        "label": "See the full deal flyer (numbers + sold comps)",
+        "url": "/img/flyers/1922-college-cir-s-flyer-153k.jpg"
+      }
+    ]
   },
   {
     "slug": "lot-jacksonville-32210-8056-vining-st",
